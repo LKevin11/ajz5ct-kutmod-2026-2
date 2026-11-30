@@ -1,0 +1,286 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[hmargin=22mm,vmargin=21mm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{204565}
+\hypersetup{
+  colorlinks=true, allcolors=accent,
+  pdftitle={EKÖP-26-3 – Curriculum Vitae and Research Plan},
+  pdfauthor={Kevin Kayasit Lendvay}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*, topsep=3pt, itemsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, topsep=3pt, itemsep=2pt, parsep=0pt}
+\renewcommand{\thesection}{\arabic{section}.}
+
+\newcommand{\partheading}[2]{%
+  {\small\sffamily\bfseries\color{accent}#1\par}
+  \vspace{3pt}
+  {\LARGE\bfseries #2\par}
+  \vspace{3pt}
+  {\color{accent}\hrule height 0.6pt}
+  \vspace{8pt}
+}
+
+\begin{document}
+\pdfbookmark[0]{Curriculum Vitae}{cv}
+\partheading{A \quad EKÖP-26-3 \enspace\textbar\enspace Course assignment}
+  {Curriculum Vitae and Previous Scientific Activity}
+
+{\large\bfseries Kevin Kayasit Lendvay\par}
+Eötvös Loránd University (ELTE), Faculty of Informatics\par
+\href{mailto:ajz5ct@inf.elte.hu}{ajz5ct@inf.elte.hu}\par
+
+\subsection*{Education}
+\textbf{Since February 2026} \enspace Computer Science MSc, Software Technology
+specialization, ELTE. Coursework focuses on modern software technologies,
+distributed systems, and advanced algorithms.\par
+\textbf{September 2022 – January 2026} \enspace Computer Science BSc, ELTE
+(completed). Core subjects included algorithms, data structures, and systems design.
+Strong academic results in analysis, discrete mathematics, and numerical methods.\par
+\textbf{September 2018 – June 2022} \enspace Budapesti Egyetemi Katolikus
+Gimnázium és Kollégium. Advanced-level school-leaving examinations in
+mathematics, computer science, and English.
+
+\subsection*{Professional experience and skills}
+\textbf{Since September 10, 2025} \enspace Software developer, Vitarex Kft.
+Developing and maintaining enterprise software independently and in a team.\par
+\textbf{Summers of 2023 and 2024} \enspace Car transporter and assistant,
+Zippy7 Autorent GmbH, Fischamend. Quality checks, documentation, and fleet
+operations support.\par
+\textbf{Summer 2021} \enspace Hospital volunteer, Szent János Hospital, Budapest.
+Administrative and logistical support and patient guidance.\par
+\textbf{Programming} \enspace Python, Java, C++, JavaScript, SQL.
+\quad\textbf{Languages} \enspace Hungarian (native), English (B2).
+
+\section*{1. Previous Scientific Activity}
+\textbf{BSc thesis.}
+For my thesis, \emph{Asztali alkalmazás futballszurkolóknak}
+(\emph{A Desktop Application for Football Fans}), supervised by Dániel Varga,
+I built a Python and PyQt desktop application for predicting football match
+outcomes \cite{lendvay2025thesis}. The application uses data stored in a database
+and retrieved from external APIs. I trained and compared predictive models,
+visualized match statistics, and tested the software.
+
+\textbf{SMS spam filtering.}
+In a course manuscript co-authored with Olivér Révész, we benchmarked
+multinomial Naive Bayes (MNB) and $L_2$-regularized logistic regression (LR)
+on the UCI SMS Spam Collection, using sublinear TF--IDF word unigrams and
+bigrams \cite{lendvay_revesz_spam,sms_spam_collection_228}.
+On the 1,394-message test set, LR achieved an average precision (AP) of $0.9775$
+and flagged one of 1,207 legitimate messages at the default threshold ($0.08\%$).
+In an additional BiLSTM experiment, the pooling variant reached $0.9890$ AP
+with two false positives. My work at Vitarex gives me experience applicable to
+maintaining research software.
+
+\textbf{Machine unlearning.}
+In a separate course paper, I reviewed exact and approximate unlearning for
+large language models and the difficulty of verifying what a model forgets
+\cite{lendvay_unlearning}.
+
+\newpage
+\pdfbookmark[0]{Research Plan}{plan}
+\partheading{B \quad EKÖP-26-3 \enspace\textbar\enspace Simulated doctoral application}
+  {Research Plan}
+
+{\large\bfseries Calibrated SMS Spam Filtering at Low False-Positive Rates\\
+under Distribution Shift\par}
+\textbf{Applicant} \enspace Kevin Kayasit Lendvay \quad
+\textbf{Category} \enspace EKÖP-26-3, Type I (simulation)\par
+\textbf{Duration} \enspace 12 months, September 1, 2026 – August 31, 2027\par
+\textbf{Field} \enspace IV. Engineering Sciences – 7. Computer Science\par
+\textbf{Supervisor} \enspace Dr. László Dobos (Assistant Professor, Department of Information Systems, ELTE Faculty of Informatics)
+
+\section{Introduction}
+A false positive in SMS spam filtering can hide a payment notification or
+an appointment reminder. The false-positive rate (FPR) measures the share of
+legitimate messages flagged in this way. Short messages, variable spelling, and few positive
+examples make detection difficult \cite{10.1145/2034691.2034742,ALMEIDA201625}.
+Earlier studies of spam filtering and classification offer strong baselines
+\cite{mccallum1998comparison,metsis2006spam,zhang2004optimality,NIPS2001_7b7a53e2}.
+The reliability of model scores can deteriorate when the message distribution
+differs from what the model saw during training \cite{ovadia2019shift}.
+
+The proposed advance on the course experiments is a reproducible evaluation
+protocol that combines separation by message template, probability
+calibration, and measurement at low false-positive rates, alongside runtime
+cost. The proposed host is the Applied Data Science Research Group at the
+ELTE Faculty of Informatics \cite{elte_aak}. Hosting is subject to agreement.
+I plan to ask the group to review the measurement
+protocol and the software release.
+
+\section{Objectives}
+This project adds a research program beyond the work required by the
+doctoral curriculum. It will produce a versioned evaluation package and a
+comparative manuscript. The research addresses three questions.
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+  \item \textbf{How much does measured performance change on unseen templates?}
+  I expect AP to be lower for both LR and BiLSTM in template-grouped splits
+  than in a random split with the same proportions.
+  \item \textbf{Does a threshold tuned for few false positives transfer?}
+  I expect calibration to improve the BiLSTM's Brier score on grouped tests,
+  and I expect FPR to exceed the 1\% validation target on at least one test fold.
+  \item \textbf{What detection benefit comes with higher computational cost?}
+  I expect character-$n$-gram LR to lag BiLSTM by at most two percentage
+  points in mean spam recall, with lower CPU latency, in paired runs where
+  both models achieve a test false-positive rate of at most 1\%.
+\end{enumerate}
+
+\textbf{Data and models.}
+I will record the UCI corpus version and checksum and use label-independent
+text similarity to group identical or near-identical messages. I will
+replicate the previous random split, then run five-fold grouped cross-validation
+with similar class proportions across folds and a stratified random control
+with the same split proportions. I will fix both sets of splits in advance. Models will
+include word-level TF--IDF MNB and LR \cite{zhang2011comparative,DREISEITL2002352},
+character-$n$-gram LR, and compact BiLSTM variants with pooling or attention
+\cite{zhou2016text}. A separate stress test will use stratified resampling
+at spam prevalences of 5\%, 13.4\%, and 25\%.
+
+\newpage
+\textbf{Evaluation.}
+I will fit features on the training data and tune models on inner validation
+data. On separate inner groups, I will fit sigmoid calibration for the linear
+models and temperature scaling for BiLSTM \cite{guo2017calibration}.
+On validation groups reserved for threshold selection, I will choose the threshold
+that maximizes spam recall at an FPR of at most 1\%. At the frozen threshold,
+I will report actual FPR, event counts,
+and spam recall on outer test folds. Other outputs include AP,
+precision--recall curves, Brier scores, and calibration plots
+\cite{10.1145/1143844.1143874}. I will use paired bootstrap intervals at the
+message-group level for comparisons. For rare false positives, I will report
+the number of legitimate messages tested and the uncertainty in the FPR
+estimate. If no paired run meets the 1\% limit for both models, the third
+hypothesis will remain inconclusive. CPU benchmarks will measure median and 95th-percentile latency
+and model size in a common environment.
+
+\section{Dissemination Plan}
+\begin{itemize}
+  \item \textbf{Journal.} In June 2027 I plan to submit an English-language
+  manuscript to \emph{Knowledge-Based Systems} covering the full evaluation
+  and the reproducibility package. The article will extend the preliminary
+  conference results with calibration, stress, and runtime measurements.
+  \item \textbf{External conference.} I plan to submit initial results from
+  the template-based evaluation by February 3 to
+  \href{https://conf.uni-obuda.hu/saci2027/}{IEEE SACI 2027}, organized by
+  Óbuda University and the Politehnica University of Timișoara. I will present
+  them in May if accepted. If that presentation falls through, I will arrange
+  a presentation at another professional forum outside ELTE by July.
+  \item \textbf{ELTE EKÖP closing conference.} I will produce a public
+  10-minute video on the findings for the 2027 online event and attend the
+  conference \cite{elte2026faq}.
+  \item \textbf{Public outreach.} In July I will publish an illustrated
+  Hungarian-language article on a public technical blog explaining why a
+  filter can flag legitimate SMS messages and how to measure that risk.
+\end{itemize}
+
+\section{Work Plan and Schedule}
+I will follow the university's schedule for the ELTE training and closing
+conference. I will meet with my supervisor every month throughout the project.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.2}
+\noindent
+\begin{tabular}{@{}p{0.20\linewidth}p{\dimexpr0.80\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Month} & \textbf{Task and verifiable output} \\
+\midrule
+September 2026 & Review the literature and record hypotheses and primary metrics. \\
+October 2026 & Inventory the data, check licensing, and define template groups and splits. \\
+November 2026 & Reproduce the earlier MNB and LR experiment and add regression checks. \\
+December 2026 & Implement character-level LR and BiLSTM variants and run pilots. \\
+January 2027 & Run the first grouped benchmark and write the conference paper. \\
+February 2027 & Submit to SACI and run inner calibration and threshold selection. \\
+March 2027 & Run outer tests and stress-test changes in spam prevalence. \\
+April 2027 & Analyze paired results and errors, measure CPU cost, and start TDK tutoring. \\
+May 2027 & Present at SACI if accepted, draft the journal article, and prepare the release. \\
+June 2027 & Submit the journal paper, retain confirmation, and release the benchmark. \\
+July 2027 & Publish the outreach article, prepare the EKÖP video, and present at a backup forum if required. \\
+August 2027 & Submit the final research report and evidence of completed commitments. \\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\newpage
+\section{Commitments}
+These commitments follow sections 2.3.4, 2.5, and 6 of the ELTE call
+\cite{elte2026call}. The plan addresses the review criteria for methodological
+detail, feasibility, and potential use. Its field classification follows
+Annex 2 of the call \cite{elte2026review,elte2026fields}.
+
+\begin{itemize}
+  \item \textbf{Research group and supervision.} I will join the work of the
+  host group at ELTE and make the results available to the university. I will
+  consult my supervisor in person or online at least once a month and attach
+  the jointly signed consultation forms to the final report. The supervisor
+  will assess progress every two months and provide a final evaluation.
+  \item \textbf{Publication.} During the funding period I will publish or
+  submit to a publisher at least one scientific paper. If submitted, I will
+  retain the publisher's or editor's acknowledgement.
+  \item \textbf{Conferences.} I will present the results at the online ELTE
+  EKÖP closing conference with a public 10-minute video and give a talk or
+  present a poster at an external conference or professional forum.
+  \item \textbf{Open Science.} I will attend ELTE's training for EKÖP fellows
+  and apply it to the documentation of the code and measurements.
+  \item \textbf{Talent development.} I will individually tutor at least one
+  ELTE Student Research Society (TDK) participant in experimental design and
+  classifier evaluation.
+  \item \textbf{Public outreach.} As a separate output, I will publish the
+  Hungarian-language blog article for general readers specified in Section 3.
+  \item \textbf{Reporting.} I will submit the final research report, the
+  supervisor's evaluation, and evidence of completed commitments through
+  the ELTE EKÖP portal.
+\end{itemize}
+
+\section{Social and Practical Impact}
+Hungarian telecommunications providers, businesses that send transaction
+notifications, and cybersecurity teams could use the evaluation package to
+measure how often a filter flags legitimate messages and how much latency it
+adds. The versioned splits and executable evaluation make it possible to run
+regression checks before changing models or refreshing data. Applying the
+findings from the historical English-language corpus in Hungary would require
+separate validation on Hungarian messages.
+
+I will publish the code, dependency versions, split identifiers, instructions,
+and aggregate findings in a public Git repository, with the code under an
+open-source license. The benchmark will point to the original, cited UCI
+source for the messages. The published error analysis will report aggregate
+patterns.
+
+\section{Summary}
+The project will deliver a documented benchmark, a comparative manuscript,
+and operational guidance that considers spam recall alongside the observed
+false-positive rate, calibration, and runtime cost. A public corpus, existing
+course code, and models that run on a CPU make the 12-month plan feasible.
+If there are few independent template groups, I will report estimated
+differences with uncertainty intervals and limit the guidance to the data
+studied.
+
+\newpage
+\section{Key References}
+\bibliographystyle{unsrt}
+\begingroup
+\small
+% The numbered section takes the place of the default bibliography heading.
+\renewcommand{\section}[2]{}
+\let\originalthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \originalthebibliography{#1}%
+  \setlength{\itemsep}{2pt}%
+  \setlength{\parsep}{0pt}%
+}
+\bibliography{references}
+\endgroup
+
+\end{document}

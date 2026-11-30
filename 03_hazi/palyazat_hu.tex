@@ -1,0 +1,283 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[magyar]{babel}
+\usepackage[hmargin=22mm,vmargin=21mm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{204565}
+\hypersetup{
+  colorlinks=true, allcolors=accent,
+  pdftitle={EKÖP-26-3 – Önéletrajz és kutatási terv},
+  pdfauthor={Lendvay Kevin Kayasit}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*, topsep=3pt, itemsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=*, topsep=3pt, itemsep=2pt, parsep=0pt}
+
+\newcommand{\partheading}[2]{%
+  {\small\sffamily\bfseries\color{accent}#1\par}
+  \vspace{3pt}
+  {\LARGE\bfseries #2\par}
+  \vspace{3pt}
+  {\color{accent}\hrule height 0.6pt}
+  \vspace{8pt}
+}
+
+\begin{document}
+\pdfbookmark[0]{Önéletrajz}{cv}
+\partheading{A \quad EKÖP-26-3 \enspace\textbar\enspace Kurzusbeadandó}
+  {Önéletrajz és eddigi tudományos tevékenység}
+
+{\large\bfseries Lendvay Kevin Kayasit\par}
+Eötvös Loránd Tudományegyetem (ELTE), Informatikai Kar\par
+\href{mailto:ajz5ct@inf.elte.hu}{ajz5ct@inf.elte.hu}\par
+
+\subsection*{Tanulmányok}
+\textbf{2026. februártól} \enspace ELTE, programtervező informatikus MSc,
+szoftvertechnológia szakirány. A képzés fókuszában a korszerű
+szoftvertechnológiák, az elosztott rendszerek és a haladó algoritmusok állnak.\par
+\textbf{2022. szeptember – 2026. január} \enspace ELTE, programtervező informatikus BSc,
+elvégezve. Fő területei az algoritmusok, az adatstruktúrák és a rendszertervezés.
+Kiemelkedő tanulmányi eredmények analízisből, diszkrét matematikából és
+numerikus módszerekből.\par
+\textbf{2018. szeptember – 2022. június} \enspace Budapesti Egyetemi Katolikus
+Gimnázium és Kollégium. Emelt szintű érettségi matematikából, informatikából és angolból.
+
+\subsection*{Szakmai tapasztalat és készségek}
+\textbf{2025. szeptember 10-től} \enspace Szoftverfejlesztő, Vitarex Kft.
+Vállalati szoftverek fejlesztése és karbantartása önállóan és csapatban.\par
+\textbf{2023 és 2024 nyara} \enspace Autószállító és asszisztens, Zippy7 Autorent GmbH,
+Fischamend. Minőségellenőrzés, dokumentálás és a flottaüzemeltetés támogatása.\par
+\textbf{2021 nyara} \enspace Kórházi önkéntes, Szent János Kórház, Budapest.
+Adminisztratív és logisztikai segítség, betegirányítás.\par
+\textbf{Programozás} \enspace Python, Java, C++, JavaScript, SQL.
+\quad\textbf{Nyelvek} \enspace Magyar (anyanyelv), angol (B2).
+
+\section*{1. Eddigi tudományos tevékenység}
+\textbf{BSc-szakdolgozat.}
+Az \emph{Asztali alkalmazás futballszurkolóknak} című, Varga Dániel témavezetésével
+készült dolgozatban Python és PyQt alapú asztali alkalmazást fejlesztettem
+labdarúgó-mérkőzések kimenetelének előrejelzésére \cite{lendvay2025thesis}.
+Az alkalmazás adatbázisban tárolt és külső API-kból származó adatokra épül.
+A munka része volt a predikciós modellek tanítása és összehasonlítása, a
+statisztikák vizualizációja és a szoftver tesztelése.
+
+\textbf{SMS-spamszűrés.}
+Révész Olivérrel közös kurzuskéziratunkban szublineáris TF--IDF szóuni- és
+bigramokon hasonlítottuk össze a multinomiális naiv Bayes-modellt (MNB) és az
+$L_2$-regularizált logisztikus regressziót (LR) az UCI SMS Spam Collection
+adathalmazon \cite{lendvay_revesz_spam,sms_spam_collection_228}.
+Az 1394 elemű teszthalmazon az LR átlagos precizitása (AP) $0{,}9775$ volt,
+és 1207 legitim üzenetből egyet jelölt spamnek az alapértelmezett küszöb mellett
+($0{,}08\%$). A kiegészítő BiLSTM-kísérletben a poolingot használó modell
+$0{,}9890$ AP-t ért el két téves riasztás mellett. A Vitarexnél végzett
+fejlesztői munkámban a kutatási szoftver karbantartásában is hasznosítható
+tapasztalatot szereztem.
+
+\textbf{Gépi felejtés.}
+Önálló kurzustanulmányomban a nagy nyelvi modellek egzakt és közelítő felejtési
+módszereit, valamint az eredmények ellenőrzésének nehézségeit tekintettem át
+\cite{lendvay_unlearning}.
+
+\newpage
+\pdfbookmark[0]{Kutatási terv}{plan}
+\partheading{B \quad EKÖP-26-3 \enspace\textbar\enspace Doktori pályázat szimulációja}
+  {Kutatási terv}
+
+{\large\bfseries Kalibrált SMS-spamszűrés változó üzeneteloszlás mellett,\\
+a téves riasztások alacsony arányára hangolva\par}
+\textbf{Pályázó} \enspace Lendvay Kevin Kayasit \quad
+\textbf{Kategória} \enspace EKÖP-26-3, I. típus (szimuláció)\par
+\textbf{Időtartam} \enspace 12 hónap, 2026. szeptember 1. – 2027. augusztus 31.\par
+\textbf{Tudományági besorolás} \enspace IV. műszaki tudományok – 7. informatikai tudományok\par
+\textbf{Témavezető} \enspace Dr. Dobos László (egyetemi adjunktus, ELTE IK Információs Rendszerek Tanszék)
+
+\section{Bevezető}
+Az SMS-spamszűrésben egy téves riasztás fizetési értesítőt vagy időpont-emlékeztetőt
+rejthet el. A tévesriasztási arány (FPR) azt méri, hogy ez a legitim üzenetek
+mekkora hányadánál fordul elő. A rövid üzenetek, a változatos írásmód és a kevés pozitív példa nehezítik a
+felismerést \cite{10.1145/2034691.2034742,ALMEIDA201625}. A korábbi spamkutatások
+és modell-összehasonlítások erős referenciaeljárásokat adnak
+\cite{mccallum1998comparison,metsis2006spam,zhang2004optimality,NIPS2001_7b7a53e2}.
+A pontszámok megbízhatósága viszont romolhat, amikor a tesztüzenetek eloszlása
+eltér a tanítás során látottól \cite{ovadia2019shift}.
+
+A terv újdonsága az előző kurzuskísérlethez képest egy olyan reprodukálható
+mérési protokoll, amely az üzenetsablonok elkülönítését, a kalibrációt és az
+alacsony tévesriasztási tartományt együttesen vizsgálja, a futtatási költségeket
+is mérve. Tervezett fogadó műhelyként az ELTE IK Adattudomány Alkalmazásai
+Kutatócsoportját jelölöm meg \cite{elte_aak}. A befogadásról egyeztetni kell.
+A csoporttal a mérési protokoll és a kiadási csomag szakmai
+felülvizsgálatát tervezem.
+
+\section{Célkitűzés}
+A kutatás a doktori tanulmányokban előírt kutatómunkán felüli többletkutatás.
+Önálló eredménye egy verziózott mérési csomag és a módszereket összehasonlító
+kézirat lesz. Az alábbi kérdéseket vizsgálom.
+
+\begin{enumerate}[label=\textbf{K\arabic*.}]
+  \item \textbf{Mennyit változik a mért teljesítmény új üzenetsablonokon?}
+  A hipotézis szerint a sablon szerint csoportosított felosztásban az LR és a
+  BiLSTM AP-értéke is alacsonyabb lesz, mint az azonos arányú véletlen felosztásban.
+  \item \textbf{Átvihető-e egy alacsony tévesriasztásra hangolt küszöb?}
+  A hipotézis szerint a validációs adatokon kalibrált BiLSTM Brier-pontszáma
+  csoportosított teszten javul a kalibrálatlan változathoz képest, és legalább
+  egy tesztrészen az FPR meghaladja az 1\%-os validációs célértéket.
+  \item \textbf{Milyen felismerési előnnyel jár a nagyobb számítási költség?}
+  A hipotézis szerint a karakter-\mbox{$n$-gramos} LR átlagos spamvisszahívása
+  legfeljebb 2 százalékponttal marad el a BiLSTM-étől, kisebb CPU-késleltetés
+  mellett, azokban a páros futásokban, ahol mindkét modell FPR-je legfeljebb 1\%.
+\end{enumerate}
+
+\textbf{Adatok és modellek.}
+Az UCI-korpusz verzióját és ellenőrzőösszegét rögzítem. Címkétől független
+szöveghasonlósággal egy csoportba sorolom az azonos vagy közel azonos üzeneteket.
+A korábbi véletlen felosztás megismétlése után ötrészes, közel rétegzett
+csoportos keresztvalidációt és azonos arányú, rétegzett véletlen kontrollt futtatok,
+mindkettőt előre rögzített felosztással.
+Összevetem a szószintű TF--IDF MNB- és LR-modelleket
+\cite{zhang2011comparative,DREISEITL2002352}, a karakter-\mbox{$n$-gramos} LR-t,
+valamint a poolingot, illetve figyelmi mechanizmust használó kompakt
+BiLSTM-változatokat \cite{zhou2016text}. Külön stressztesztben rétegzett
+újramintavételezéssel vizsgálom az 5\%, 13{,}4\% és 25\% spamarányt.
+
+\newpage
+\textbf{Kiértékelés.}
+A jellemzők illesztése a tanítórészen, a hangolás belső validáción történik.
+Külön belső csoportokon illesztem a lineáris modellek szigmoidkalibrációját és
+a BiLSTM hőmérséklet-skálázását \cite{guo2017calibration}. Az erre elkülönített
+validációs csoportokon olyan küszöböt választok, amely legfeljebb 1\% FPR mellett maximalizálja a
+spamvisszahívást. A rögzített küszöbön a külső tesztrészeken jelentem a tényleges FPR-t,
+az esetszámokat és a spamvisszahívást. Emellett AP-t, precizitás--visszahívás
+görbéket, Brier-pontszámot és kalibrációs diagramokat közlök
+\cite{10.1145/1143844.1143874}. Az összehasonlításokhoz csoportszintű páros
+bootstrap-intervallumokat számítok. Ritka téves riasztásoknál külön megadom
+a nevezőt és az FPR-becslés bizonytalanságát. Ha egyik közös futásban sem
+teljesül az 1\%-os korlát, a harmadik hipotézis eredménye nem döntő.
+Egységes CPU-környezetben
+mérem a medián és a 95. percentilis késleltetést, valamint a modellméretet.
+
+\section{Kutatási eredmények ismertetésének tervei}
+\begin{itemize}
+  \item \textbf{Folyóirat.} A teljes kiértékelést és a reprodukálhatósági csomagot
+  bemutató angol nyelvű kéziratot 2027 júniusában a
+  \emph{Knowledge-Based Systems} folyóirathoz tervezem benyújtani. A cikk
+  a korai konferenciaeredményeket kalibrációs, stressz- és futásidőmérésekkel bővíti.
+  \item \textbf{Külső konferencia.} A sablonalapú kiértékelés első eredményeit
+  az Óbudai Egyetem és a Temesvári Műszaki Egyetem által szervezett
+  \href{https://conf.uni-obuda.hu/saci2027/}{IEEE SACI 2027} konferenciára
+  tervezem benyújtani február 3-ig, elfogadás esetén májusban előadom.
+  Ha a konferenciabemutató elmarad, júliusig másik, ELTE-n kívüli szakmai
+  fórumon szervezek bemutatót.
+  \item \textbf{ELTE EKÖP-zárókonferencia.} A 2027. évi online eseményre
+  nyilvános, 10 perces eredményvideót készítek és részt veszek a konferencián
+  \cite{elte2026faq}.
+  \item \textbf{Ismeretterjesztés.} Júliusban magyar nyelvű, ábrákkal kísért
+  cikket teszek közzé nyilvános szakmai blogon arról, miért jelölhet tévesen
+  spamnek legitim SMS-eket egy szűrő, és hogyan mérhető ez a kockázat.
+\end{itemize}
+
+\section{Kutatási terv feladat- és ütemterv}
+Az ELTE-képzés és az intézményi konferencia időpontjához az egyetemi program
+szerint igazodom. A témavezetői konzultáció végig havi rendszerességű.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.2}
+\noindent
+\begin{tabular}{@{}p{0.20\linewidth}p{\dimexpr0.80\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Hónap} & \textbf{Feladat és ellenőrizhető eredmény} \\
+\midrule
+2026. szeptember & Irodalomkutatás, hipotézisek és elsődleges mutatók rögzítése. \\
+2026. október & Adatleltár, licencellenőrzés, sabloncsoportok és felosztások. \\
+2026. november & A korábbi MNB- és LR-kísérlet reprodukálása, regressziós ellenőrzések. \\
+2026. december & Karakteres LR és BiLSTM-változatok implementálása, próbamérések. \\
+2027. január & Első csoportos benchmark, konferenciakézirat írása. \\
+2027. február & SACI-benyújtás, a belső kalibráció és küszöbválasztás futtatása. \\
+2027. március & Külső tesztfuttatások, változó spamaránnyal végzett stresszteszt. \\
+2027. április & Páros összehasonlítás, hibaanalízis, CPU-mérések és TDK-tutorálás indítása. \\
+2027. május & SACI-bemutató elfogadás esetén, folyóiratkézirat és kiadási csomag. \\
+2027. június & Folyóirat-benyújtás és kiadói visszaigazolás, nyilvános benchmark. \\
+2027. július & Ismeretterjesztő cikk, EKÖP-videó, szükség esetén külső fórum. \\
+2027. augusztus & Szakmai záró beszámoló és a vállalások igazolásainak benyújtása. \\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\newpage
+\section{Vállalások}
+A vállalások alapja az ELTE kiírásának 2.3.4., 2.5. és 6. pontja
+\cite{elte2026call}. A terv a kidolgozottságra, a megvalósíthatóságra és a
+hasznosulásra vonatkozó bírálati szempontokat követi. A besorolás a kiírás
+2. mellékletén alapul \cite{elte2026review,elte2026fields}.
+
+\begin{itemize}
+  \item \textbf{Kutatócsoport és témavezetés.} Bekapcsolódom a fogadó ELTE-műhely
+  munkájába, és az eredményeket hozzáférhetővé teszem az egyetem számára.
+  Havonta legalább egyszer konzultálok a témavezetővel személyesen vagy online.
+  A közösen aláírt konzultációs lapokat a záró beszámolóhoz csatolom.
+  A témavezető kéthavonta értékeli az előrehaladást és záró szakmai értékelést készít.
+  \item \textbf{Publikáció.} Az ösztöndíjas időszakban legalább egy tudományos
+  publikációt megjelentetek vagy benyújtok a kiadónak. Benyújtás esetén
+  megőrzöm a kiadói vagy szerkesztői visszaigazolást.
+  \item \textbf{Konferenciák.} Bemutatom az eredményeket az ELTE online
+  EKÖP-zárókonferenciáján nyilvános, 10 perces videóval, és előadást vagy
+  posztert mutatok be egy intézményen kívüli konferencián vagy szakmai fórumon.
+  \item \textbf{Open Science.} Részt veszek az ELTE EKÖP-ösztöndíjasoknak
+  szervezett képzésén, és az ott tanultakat alkalmazom a kód és a mérések dokumentálásában.
+  \item \textbf{Tehetséggondozás.} Legalább egy ELTE-s TDK-hallgatót egyénileg
+  tutorálok a kísérlettervezés és az osztályozók értékelése témájában.
+  \item \textbf{Tudománynépszerűsítés.} Önálló produktumként közzéteszem
+  a 3. szakaszban vállalt, széles közönségnek szóló magyar nyelvű blogcikket.
+  \item \textbf{Elszámolás.} Az ELTE EKÖP-portálján benyújtom a szakmai záró
+  beszámolót, a témavezető értékelését és a vállalások teljesítésének igazolásait.
+\end{itemize}
+
+\section{A kutatási program társadalmi hasznosulásának lehetőségei}
+A hazai távközlési szolgáltatók, a tranzakciós értesítéseket küldő vállalatok
+és a kiberbiztonsági csapatok a mérési csomaggal ellenőrizhetik, hogy egy
+spamszűrő-változat mennyi legitim üzenetet jelöl tévesen, és mekkora
+késleltetéssel működik. Szoftvertechnológiai szempontból a verziózott
+felosztások és a futtatható kiértékelés regressziós ellenőrzést tesznek lehetővé
+modellcsere vagy adatfrissítés előtt. Az angol nyelvű történeti korpuszon
+mért eredmények hazai alkalmazásához külön magyar nyelvű validáció szükséges.
+
+A kódot, függőségverziókat, felosztási azonosítókat, futtatási útmutatót és
+összesített eredményeket nyilvános Git-adattárban, a kódot nyílt forráskódú
+licenccel teszem közzé. Az üzenetekhez az UCI eredeti, hivatkozott forrását
+használja a benchmark. A közzétett hibaanalízis összesített mintázatokat közöl.
+
+\section{Összegzés}
+A projekt végére dokumentált benchmark, összehasonlító kézirat és olyan
+üzemi ajánlás készül, amely a spamvisszahívást a tényleges tévesriasztási
+aránnyal, a kalibrációval és a futtatási költséggel együtt értelmezi.
+A nyilvános korpusz, a rendelkezésre álló kurzuskód és a CPU-n futtatható
+modellek biztosítják a 12 hónapos megvalósíthatóságot. Ha kevés a független
+sabloncsoport, a becsült különbségeket bizonytalansági intervallumokkal közlöm,
+és az ajánlást a vizsgált adatokra korlátozom.
+
+\newpage
+\section{Fontosabb irodalomjegyzék}
+\bibliographystyle{unsrt}
+\begingroup
+\small
+% Az article külön fejlécét a fenti számozott szakaszcím helyettesíti.
+\renewcommand{\section}[2]{}
+\let\originalthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \originalthebibliography{#1}%
+  \setlength{\itemsep}{2pt}%
+  \setlength{\parsep}{0pt}%
+}
+\bibliography{references}
+\endgroup
+
+\end{document}
