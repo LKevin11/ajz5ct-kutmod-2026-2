@@ -100,22 +100,23 @@ a téves riasztások alacsony arányára hangolva\par}
 \textbf{Témavezető} \enspace Dr. Dobos László (egyetemi adjunktus, ELTE IK Információs Rendszerek Tanszék)
 
 \section{Bevezető}
-Az SMS-spamszűrésben egy téves riasztás fizetési értesítőt vagy időpont-emlékeztetőt
-rejthet el. A tévesriasztási arány (FPR) azt méri, hogy ez a legitim üzenetek
-mekkora hányadánál fordul elő. A rövid üzenetek, a változatos írásmód és a kevés pozitív példa nehezítik a
-felismerést \cite{10.1145/2034691.2034742,ALMEIDA201625}. A korábbi spamkutatások
-és modell-összehasonlítások erős referenciaeljárásokat adnak
+Egy SMS-spamszűrő téves riasztása fizetési értesítőt vagy időpont-emlékeztetőt
+rejthet el. A tévesriasztási arány (FPR) a tévesen megjelölt legitim SMS-ek
+hányada. A rövid, változatos írásmódú üzenetek és a kevés pozitív példa
+nehezítik a szűrést \cite{10.1145/2034691.2034742,ALMEIDA201625}.
+A korábbi vizsgálatok referenciaeljárásokat adnak
 \cite{mccallum1998comparison,metsis2006spam,zhang2004optimality,NIPS2001_7b7a53e2}.
-A pontszámok megbízhatósága viszont romolhat, amikor a tesztüzenetek eloszlása
-eltér a tanítás során látottól \cite{ovadia2019shift}.
+A modellpontszámok megbízhatósága eloszlásváltozáskor romolhat \cite{ovadia2019shift}.
 
-A terv újdonsága az előző kurzuskísérlethez képest egy olyan reprodukálható
-mérési protokoll, amely az üzenetsablonok elkülönítését, a kalibrációt és az
-alacsony tévesriasztási tartományt együttesen vizsgálja, a futtatási költségeket
-is mérve. Tervezett fogadó műhelyként az ELTE IK Adattudomány Alkalmazásai
-Kutatócsoportját jelölöm meg \cite{elte_aak}. A befogadásról egyeztetni kell.
-A csoporttal a mérési protokoll és a kiadási csomag szakmai
-felülvizsgálatát tervezem.
+A kurzuskísérlet véletlen felosztású összehasonlítására és a szakirodalom
+osztályozási és kalibrációs módszereire építve együtt mérem a küszöbátvitelt,
+a spamvisszahívást, az FPR-t és a CPU-késleltetést. Ugyanazon történeti
+UCI-korpuszon elkülönített sabloncsoportokkal modellezem az új üzenetsablonokat,
+rétegzett újramintavételezéssel pedig az eltérő spamarányokat.
+
+Tervezett fogadó műhelyként az ELTE IK Adattudomány Alkalmazásai Kutatócsoportját
+jelölöm meg \cite{elte_aak}. A befogadásról egyeztetni kell. A csoporttal a
+mérési protokoll és a kiadási csomag szakmai felülvizsgálatát tervezem.
 
 \section{Célkitűzés}
 A kutatás a doktori tanulmányokban előírt kutatómunkán felüli többletkutatás.
@@ -130,52 +131,56 @@ kézirat lesz. Az alábbi kérdéseket vizsgálom.
   A hipotézis szerint a validációs adatokon kalibrált BiLSTM Brier-pontszáma
   csoportosított teszten javul a kalibrálatlan változathoz képest, és legalább
   egy tesztrészen az FPR meghaladja az 1\%-os validációs célértéket.
-  \item \textbf{Milyen felismerési előnnyel jár a nagyobb számítási költség?}
-  A hipotézis szerint a karakter-\mbox{$n$-gramos} LR átlagos spamvisszahívása
-  legfeljebb 2 százalékponttal marad el a BiLSTM-étől, kisebb CPU-késleltetés
-  mellett, azokban a páros futásokban, ahol mindkét modell FPR-je legfeljebb 1\%.
+  \item \textbf{Hogyan alakul a karakter-\mbox{$n$-gramos} LR és a BiLSTM
+  spamvisszahívása, tényleges FPR-je és CPU-késleltetése rögzített küszöbökön?}
+  Előzetes hipotézisem szerint az LR átlagos spamvisszahívása legfeljebb
+  2 százalékponttal marad el, és a medián CPU-késleltetése foldátlagban kisebb.
 \end{enumerate}
 
 \textbf{Adatok és modellek.}
-Az UCI-korpusz verzióját és ellenőrzőösszegét rögzítem. Címkétől független
-szöveghasonlósággal egy csoportba sorolom az azonos vagy közel azonos üzeneteket.
-A korábbi véletlen felosztás megismétlése után ötrészes, közel rétegzett
-csoportos keresztvalidációt és azonos arányú, rétegzett véletlen kontrollt futtatok,
-mindkettőt előre rögzített felosztással.
-Összevetem a szószintű TF--IDF MNB- és LR-modelleket
-\cite{zhang2011comparative,DREISEITL2002352}, a karakter-\mbox{$n$-gramos} LR-t,
-valamint a poolingot, illetve figyelmi mechanizmust használó kompakt
-BiLSTM-változatokat \cite{zhou2016text}. Külön stressztesztben rétegzett
-újramintavételezéssel vizsgálom az 5\%, 13{,}4\% és 25\% spamarányt.
+Rögzítem az UCI-korpusz verzióját és ellenőrzőösszegét. A közel azonos üzeneteket
+címkétől független szöveghasonlósággal csoportosítom. Megismétlem a korábbi véletlen
+felosztást, majd közel rétegzett, ötrészes csoportos keresztvalidációt és azonos
+arányú, rétegzett véletlen kontrollt futtatok előre rögzített felosztásokkal.
+A modellek a szószintű TF--IDF-es MNB és LR \cite{zhang2011comparative,DREISEITL2002352},
+a karakter-\mbox{$n$-gramos} LR és a kompakt, poolingos vagy figyelmi
+BiLSTM-változatok \cite{zhou2016text}. A stresszteszt spamarányai 5\%, 13{,}4\% és 25\%.
 
 \newpage
 \textbf{Kiértékelés.}
-A jellemzők illesztése a tanítórészen, a hangolás belső validáción történik.
-Külön belső csoportokon illesztem a lineáris modellek szigmoidkalibrációját és
-a BiLSTM hőmérséklet-skálázását \cite{guo2017calibration}. Az erre elkülönített
-validációs csoportokon olyan küszöböt választok, amely legfeljebb 1\% FPR mellett maximalizálja a
-spamvisszahívást. A rögzített küszöbön a külső tesztrészeken jelentem a tényleges FPR-t,
-az esetszámokat és a spamvisszahívást. Emellett AP-t, precizitás--visszahívás
-görbéket, Brier-pontszámot és kalibrációs diagramokat közlök
-\cite{10.1145/1143844.1143874}. Az összehasonlításokhoz csoportszintű páros
-bootstrap-intervallumokat számítok. Ritka téves riasztásoknál külön megadom
-a nevezőt és az FPR-becslés bizonytalanságát. Ha egyik közös futásban sem
-teljesül az 1\%-os korlát, a harmadik hipotézis eredménye nem döntő.
-Egységes CPU-környezetben
-mérem a medián és a 95. percentilis késleltetést, valamint a modellméretet.
+A jellemzőket tanítóadaton illesztem, a modelleket belső validáción hangolom.
+Külön belső csoportokon szigmoidkalibrációt illesztek a lineáris modellekhez,
+hőmérséklet-skálázást a BiLSTM-hez \cite{guo2017calibration}. A küszöbválasztásra
+fenntartott belső csoportokon modellenként maximalizálom a spamvisszahívást
+legfeljebb 1\% FPR mellett. A küszöböket a külső teszt előtt rögzítem.
+
+A harmadik kérdéshez minden külső tesztfoldon összevetem a karakter-\mbox{$n$-gramos}
+LR-t és a belső validáción kiválasztott BiLSTM-változatot a rögzített
+küszöbökön. Modellenként és foldonként közlöm a spamvisszahívást, a tényleges
+FPR-t, a tévesen megjelölt és az összes tesztelt legitim SMS darabszámát,
+valamint azonos CPU-környezetben a medián és a 95. percentilis késleltetést.
+Jelzem, hogy modellenként mely foldokon volt legfeljebb 1\% az FPR.
+Minden foldot összesítek, az 1\%-os célt túllépőket is. A páros visszahívás- és
+mediánkésleltetés-különbségeket foldonként azonos súllyal átlagolom. Az
+összesített FPR-t a téves jelölések és a tesztelt legitim SMS-ek összesített
+darabszámából számítom.
+A páros különbségekhez és az FPR-becsléshez foldon belül, sabloncsoportok
+újramintavételezésével számítok 95\%-os bootstrap-intervallumot.
+Emellett AP-t, precizitás--visszahívás görbéket \cite{10.1145/1143844.1143874},
+Brier-pontszámot, kalibrációs diagramokat és modellméretet közlök.
 
 \section{Kutatási eredmények ismertetésének tervei}
 \begin{itemize}
-  \item \textbf{Folyóirat.} A teljes kiértékelést és a reprodukálhatósági csomagot
-  bemutató angol nyelvű kéziratot 2027 júniusában a
-  \emph{Knowledge-Based Systems} folyóirathoz tervezem benyújtani. A cikk
-  a korai konferenciaeredményeket kalibrációs, stressz- és futásidőmérésekkel bővíti.
-  \item \textbf{Külső konferencia.} A sablonalapú kiértékelés első eredményeit
-  az Óbudai Egyetem és a Temesvári Műszaki Egyetem által szervezett
-  \href{https://conf.uni-obuda.hu/saci2027/}{IEEE SACI 2027} konferenciára
-  tervezem benyújtani február 3-ig, elfogadás esetén májusban előadom.
-  Ha a konferenciabemutató elmarad, júliusig másik, ELTE-n kívüli szakmai
-  fórumon szervezek bemutatót.
+  \item \textbf{Folyóirat.} Az angol nyelvű kéziratot és a reprodukálhatósági
+  csomagot 2027 júniusában a \emph{Knowledge-Based Systems} folyóirathoz
+  tervezem benyújtani. A kézirat a kalibráció, a küszöbátvitel és a futásidő
+  részletes elemzését és a stressztesztet is tartalmazza.
+  \item \textbf{Külső konferencia.} Az előzetes csoportosított kísérlet teljes
+  cikkét 2027. január 20-ig, az első beadási határidőig tervezem beadni az
+  Óbudai Egyetem és a Temesvári Műszaki Egyetem
+  \href{https://saci2027.uni-obuda.hu/submission}{IEEE SACI 2027} konferenciájára.
+  Elfogadás esetén májusban adom elő. Ha ez elmarad, júliusig másik, ELTE-n
+  kívüli fórumon mutatom be.
   \item \textbf{ELTE EKÖP-zárókonferencia.} A 2027. évi online eseményre
   nyilvános, 10 perces eredményvideót készítek és részt veszek a konferencián
   \cite{elte2026faq}.
@@ -200,8 +205,9 @@ szerint igazodom. A témavezetői konzultáció végig havi rendszerességű.
 2026. október & Adatleltár, licencellenőrzés, sabloncsoportok és felosztások. \\
 2026. november & A korábbi MNB- és LR-kísérlet reprodukálása, regressziós ellenőrzések. \\
 2026. december & Karakteres LR és BiLSTM-változatok implementálása, próbamérések. \\
-2027. január & Első csoportos benchmark, konferenciakézirat írása. \\
-2027. február & SACI-benyújtás, a belső kalibráció és küszöbválasztás futtatása. \\
+2027. január & Előzetes csoportosított kísérlet 8-ig, teljes konferenciakézirat 15-ig,
+SACI-benyújtás január 20-ig. \\
+2027. február & Részletes belső kalibráció és küszöbválasztás. \\
 2027. március & Külső tesztfuttatások, változó spamaránnyal végzett stresszteszt. \\
 2027. április & Páros összehasonlítás, hibaanalízis, CPU-mérések és TDK-tutorálás indítása. \\
 2027. május & SACI-bemutató elfogadás esetén, folyóiratkézirat és kiadási csomag. \\

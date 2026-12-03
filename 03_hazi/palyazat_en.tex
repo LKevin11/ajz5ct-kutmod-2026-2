@@ -101,22 +101,22 @@ under Distribution Shift\par}
 \textbf{Supervisor} \enspace Dr. László Dobos (Assistant Professor, Department of Information Systems, ELTE Faculty of Informatics)
 
 \section{Introduction}
-A false positive in SMS spam filtering can hide a payment notification or
-an appointment reminder. The false-positive rate (FPR) measures the share of
-legitimate messages flagged in this way. Short messages, variable spelling, and few positive
-examples make detection difficult \cite{10.1145/2034691.2034742,ALMEIDA201625}.
-Earlier studies of spam filtering and classification offer strong baselines
+A spam filter can hide a payment notification or an appointment reminder.
+The false-positive rate (FPR) is the share of legitimate SMS messages flagged.
+Short messages, variable spelling, and few positive examples make filtering
+difficult \cite{10.1145/2034691.2034742,ALMEIDA201625}. Earlier studies offer baselines
 \cite{mccallum1998comparison,metsis2006spam,zhang2004optimality,NIPS2001_7b7a53e2}.
-The reliability of model scores can deteriorate when the message distribution
-differs from what the model saw during training \cite{ovadia2019shift}.
+Model scores can become less reliable under distribution shift \cite{ovadia2019shift}.
 
-The proposed advance on the course experiments is a reproducible evaluation
-protocol that combines separation by message template, probability
-calibration, and measurement at low false-positive rates, alongside runtime
-cost. The proposed host is the Applied Data Science Research Group at the
-ELTE Faculty of Informatics \cite{elte_aak}. Hosting is subject to agreement.
-I plan to ask the group to review the measurement
-protocol and the software release.
+I build on the course experiment's random-split comparison and the literature's
+classification and calibration methods by measuring threshold transfer, spam recall,
+FPR, and CPU latency together. On the same historical UCI corpus I model unseen
+message templates by holding out template groups and changes in spam prevalence
+by stratified resampling.
+
+The proposed host is the Applied Data Science Research Group at the ELTE
+Faculty of Informatics \cite{elte_aak}. Hosting is subject to agreement.
+I plan to ask the group to review the measurement protocol and the software release.
 
 \section{Objectives}
 This project adds a research program beyond the work required by the
@@ -130,51 +130,55 @@ comparative manuscript. The research addresses three questions.
   \item \textbf{Does a threshold tuned for few false positives transfer?}
   I expect calibration to improve the BiLSTM's Brier score on grouped tests,
   and I expect FPR to exceed the 1\% validation target on at least one test fold.
-  \item \textbf{What detection benefit comes with higher computational cost?}
-  I expect character-$n$-gram LR to lag BiLSTM by at most two percentage
-  points in mean spam recall, with lower CPU latency, in paired runs where
-  both models achieve a test false-positive rate of at most 1\%.
+  \item \textbf{How do character-$n$-gram LR and BiLSTM compare in spam recall,
+  observed FPR, and CPU latency at fixed thresholds?}
+  My preliminary hypothesis is that LR trails BiLSTM by at most two
+  percentage points in mean spam recall and has lower mean fold-level
+  median CPU latency.
 \end{enumerate}
 
 \textbf{Data and models.}
-I will record the UCI corpus version and checksum and use label-independent
-text similarity to group identical or near-identical messages. I will
-replicate the previous random split, then run five-fold grouped cross-validation
-with similar class proportions across folds and a stratified random control
-with the same split proportions. I will fix both sets of splits in advance. Models will
-include word-level TF--IDF MNB and LR \cite{zhang2011comparative,DREISEITL2002352},
-character-$n$-gram LR, and compact BiLSTM variants with pooling or attention
-\cite{zhou2016text}. A separate stress test will use stratified resampling
-at spam prevalences of 5\%, 13.4\%, and 25\%.
+I will record the UCI corpus version and checksum and group near-identical
+messages by label-independent text similarity. After replicating the previous
+random split, I will use five-fold grouped cross-validation with similar class
+proportions across folds and a matched stratified random control, with fixed
+splits for both. The models are word-level TF--IDF MNB and LR
+\cite{zhang2011comparative,DREISEITL2002352}, character-$n$-gram LR, and
+compact BiLSTM variants with pooling or attention \cite{zhou2016text}.
+The stress test will use spam prevalences of 5\%, 13.4\%, and 25\%.
 
 \newpage
 \textbf{Evaluation.}
-I will fit features on the training data and tune models on inner validation
-data. On separate inner groups, I will fit sigmoid calibration for the linear
-models and temperature scaling for BiLSTM \cite{guo2017calibration}.
-On validation groups reserved for threshold selection, I will choose the threshold
-that maximizes spam recall at an FPR of at most 1\%. At the frozen threshold,
-I will report actual FPR, event counts,
-and spam recall on outer test folds. Other outputs include AP,
-precision--recall curves, Brier scores, and calibration plots
-\cite{10.1145/1143844.1143874}. I will use paired bootstrap intervals at the
-message-group level for comparisons. For rare false positives, I will report
-the number of legitimate messages tested and the uncertainty in the FPR
-estimate. If no paired run meets the 1\% limit for both models, the third
-hypothesis will remain inconclusive. CPU benchmarks will measure median and 95th-percentile latency
-and model size in a common environment.
+I will fit features on training data and tune models on inner validation data.
+On separate inner groups, I will fit sigmoid calibration for the linear models
+and temperature scaling for BiLSTM \cite{guo2017calibration}. On the validation
+groups reserved for threshold selection, I will maximize spam recall at an FPR
+of at most 1\% for each model, then freeze the thresholds before outer testing.
+
+For Q3, on every outer test fold I will compare character-$n$-gram LR with the
+BiLSTM variant chosen during inner validation, using their frozen thresholds.
+For each model and fold, I will report spam recall, observed FPR, counts of
+legitimate SMS messages incorrectly flagged and legitimate SMS messages tested,
+and median and 95th-percentile latency in a common CPU environment. I will mark
+which folds meet the 1\% FPR target for each model. The summary will include
+all folds, including exceedances. I will weight folds equally when averaging
+paired differences in recall and median latency, and compute overall FPR from
+the totals of the corresponding counts. I will compute 95\% bootstrap intervals
+for paired differences and FPR by resampling template groups within folds.
+I will also report AP and precision--recall curves \cite{10.1145/1143844.1143874},
+Brier scores, calibration plots, and model size.
 
 \section{Dissemination Plan}
 \begin{itemize}
-  \item \textbf{Journal.} In June 2027 I plan to submit an English-language
-  manuscript to \emph{Knowledge-Based Systems} covering the full evaluation
-  and the reproducibility package. The article will extend the preliminary
-  conference results with calibration, stress, and runtime measurements.
-  \item \textbf{External conference.} I plan to submit initial results from
-  the template-based evaluation by February 3 to
-  \href{https://conf.uni-obuda.hu/saci2027/}{IEEE SACI 2027}, organized by
-  Óbuda University and the Politehnica University of Timișoara. I will present
-  them in May if accepted. If that presentation falls through, I will arrange
+  \item \textbf{Journal.} In June 2027 I plan to submit the English-language
+  manuscript and reproducibility package to \emph{Knowledge-Based Systems}.
+  The manuscript will cover calibration, threshold transfer, and runtime in
+  detail and include the stress test.
+  \item \textbf{External conference.} I plan to submit the full paper on the
+  preliminary grouped experiment by the initial deadline of January 20, 2027,
+  to \href{https://saci2027.uni-obuda.hu/submission}{IEEE SACI 2027}, organized
+  by Óbuda University and the Politehnica University of Timișoara. I will present
+  it in May if accepted. If that presentation falls through, I will arrange
   a presentation at another professional forum outside ELTE by July.
   \item \textbf{ELTE EKÖP closing conference.} I will produce a public
   10-minute video on the findings for the 2027 online event and attend the
@@ -200,8 +204,9 @@ September 2026 & Review the literature and record hypotheses and primary metrics
 October 2026 & Inventory the data, check licensing, and define template groups and splits. \\
 November 2026 & Reproduce the earlier MNB and LR experiment and add regression checks. \\
 December 2026 & Implement character-level LR and BiLSTM variants and run pilots. \\
-January 2027 & Run the first grouped benchmark and write the conference paper. \\
-February 2027 & Submit to SACI and run inner calibration and threshold selection. \\
+January 2027 & Preliminary grouped experiment by January 8, full paper by January 15,
+SACI submission by January 20. \\
+February 2027 & Run detailed inner calibration and threshold selection. \\
 March 2027 & Run outer tests and stress-test changes in spam prevalence. \\
 April 2027 & Analyze paired results and errors, measure CPU cost, and start TDK tutoring. \\
 May 2027 & Present at SACI if accepted, draft the journal article, and prepare the release. \\
