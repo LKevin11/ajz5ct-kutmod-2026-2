@@ -13,7 +13,7 @@
 \hypersetup{
   colorlinks=true, allcolors=accent,
   pdftitle={EKÖP-26-3 – Curriculum Vitae and Research Plan},
-  pdfauthor={Kevin Kayasit Lendvay}
+  pdfauthor={Bálint Fenyő}
 }
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
@@ -36,56 +36,52 @@
 \partheading{A \quad EKÖP-26-3 \enspace\textbar\enspace Course assignment}
   {Curriculum Vitae and Previous Scientific Activity}
 
-{\large\bfseries Kevin Kayasit Lendvay\par}
-Eötvös Loránd University (ELTE), Faculty of Informatics\par
-\href{mailto:ajz5ct@inf.elte.hu}{ajz5ct@inf.elte.hu}\par
+{\large\bfseries Bálint Fenyő\par}
+Ligeterd Technical University, Faculty of Informatics\par
+\href{mailto:balint.fenyo@example.org}{balint.fenyo@example.org}\par
+{\small\itshape The people named in the application and the CV details are fictional.\par}
 
 \subsection*{Education}
-\textbf{Since February 2026} \enspace Computer Science MSc, Software Technology
-specialization, ELTE. Coursework focuses on modern software technologies,
-distributed systems, and advanced algorithms.\par
-\textbf{September 2022 – January 2026} \enspace Computer Science BSc, ELTE
-(completed). Core subjects included algorithms, data structures, and systems design.
-Strong academic results in analysis, discrete mathematics, and numerical methods.\par
-\textbf{September 2018 – June 2022} \enspace Budapesti Egyetemi Katolikus
-Gimnázium és Kollégium. Advanced-level school-leaving examinations in
-mathematics, computer science, and English.
+\textbf{Since March 2026} \enspace Computer Science MSc, Software Systems
+specialization, Ligeterd Technical University. Coursework focuses on
+distributed systems, software testing, and data processing.\par
+\textbf{September 2022 – December 2025} \enspace Computer Science BSc,
+Ligeterd Technical University (completed). Core subjects included
+algorithms, databases, and software design.\par
+\textbf{2022} \enspace Rétliget Secondary School. Advanced-level school-leaving
+examinations in mathematics and English.
 
 \subsection*{Professional experience and skills}
-\textbf{Since September 10, 2025} \enspace Software developer, Vitarex Kft.
-Developing and maintaining enterprise software independently and in a team.\par
-\textbf{Summers of 2023 and 2024} \enspace Car transporter and assistant,
-Zippy7 Autorent GmbH, Fischamend. Quality checks, documentation, and fleet
-operations support.\par
-\textbf{Summer 2021} \enspace Hospital volunteer, Szent János Hospital, Budapest.
-Administrative and logistical support and patient guidance.\par
-\textbf{Programming} \enspace Python, Java, C++, JavaScript, SQL.
-\quad\textbf{Languages} \enspace Hungarian (native), English (B2).
+\textbf{Since October 2025} \enspace Test automation specialist, Mintakód Workshop.
+Developing automated checks and analyzing test runs.\par
+\textbf{Summer 2024} \enspace Data analysis assistant, Mintaadat Lab.
+Data quality checks and measurement documentation.\par
+\textbf{Summer 2022} \enspace Volunteer digital skills mentor,
+Ligeterd Community Center. Teaching basic digital skills in small groups.\par
+\textbf{Programming} \enspace Python, TypeScript, Kotlin, SQL.
+\quad\textbf{Languages} \enspace Hungarian (native), English (C1).
 
 \section*{1. Previous Scientific Activity}
 \textbf{BSc thesis.}
-For my thesis, \emph{Asztali alkalmazás futballszurkolóknak}
-(\emph{A Desktop Application for Football Fans}), supervised by Dániel Varga,
-I built a Python and PyQt desktop application for predicting football match
-outcomes \cite{lendvay2025thesis}. The application uses data stored in a database
-and retrieved from external APIs. I trained and compared predictive models,
-visualized match statistics, and tested the software.
+For my thesis, \emph{A Desktop Dashboard for Bike-Share Demand}, supervised
+by Nóra Völgyi, I built a Python and PyQt desktop application for forecasting
+demand at bike-share stations \cite{sample_bsc_thesis}. The application uses
+data stored in a database and retrieved from external APIs. I trained and
+compared predictive models, visualized statistics, and tested the software.
 
 \textbf{SMS spam filtering.}
-In a course manuscript co-authored with Olivér Révész, we benchmarked
+In a course manuscript co-authored with Áron Nádas, we benchmarked
 multinomial Naive Bayes (MNB) and $L_2$-regularized logistic regression (LR)
 on the UCI SMS Spam Collection, using sublinear TF--IDF word unigrams and
-bigrams \cite{lendvay_revesz_spam,sms_spam_collection_228}.
-On the 1,394-message test set, LR achieved an average precision (AP) of $0.9775$
-and flagged one of 1,207 legitimate messages at the default threshold ($0.08\%$).
-In an additional BiLSTM experiment, the pooling variant reached $0.9890$ AP
-with two false positives. My work at Vitarex gives me experience applicable to
-maintaining research software.
+bigrams \cite{sample_spam_study,sms_spam_collection_228}.
+At the default threshold, LR incorrectly flagged fewer legitimate messages
+than MNB. We also evaluated a BiLSTM with pooling. My test automation
+experience is applicable to maintaining research software.
 
 \textbf{Machine unlearning.}
 In a separate course paper, I reviewed exact and approximate unlearning for
 large language models and the difficulty of verifying what a model forgets
-\cite{lendvay_unlearning}.
+\cite{sample_unlearning_study}.
 
 \newpage
 \pdfbookmark[0]{Research Plan}{plan}
@@ -94,11 +90,11 @@ large language models and the difficulty of verifying what a model forgets
 
 {\large\bfseries Calibrated SMS Spam Filtering at Low False-Positive Rates\\
 under Distribution Shift\par}
-\textbf{Applicant} \enspace Kevin Kayasit Lendvay \quad
+\textbf{Applicant} \enspace Bálint Fenyő \quad
 \textbf{Category} \enspace EKÖP-26-3, Type I (simulation)\par
 \textbf{Duration} \enspace 12 months, September 1, 2026 – August 31, 2027\par
 \textbf{Field} \enspace IV. Engineering Sciences – 7. Computer Science\par
-\textbf{Supervisor} \enspace Dr. László Dobos (Assistant Professor, Department of Information Systems, ELTE Faculty of Informatics)
+\textbf{Supervisor} \enspace Dr. Eszter Kővári (Research Mentor in Machine Learning)
 
 \section{Introduction}
 A spam filter can hide a payment notification or an appointment reminder.
@@ -125,8 +121,8 @@ comparative manuscript. The research addresses three questions.
 
 \begin{enumerate}[label=\textbf{Q\arabic*.}]
   \item \textbf{How much does measured performance change on unseen templates?}
-  I expect AP to be lower for both LR and BiLSTM in template-grouped splits
-  than in a random split with the same proportions.
+  I expect average precision (AP) to be lower for LR and BiLSTM in
+  template-grouped splits than in a random split with the same proportions.
   \item \textbf{Does a threshold tuned for few false positives transfer?}
   I expect calibration to improve the BiLSTM's Brier score on grouped tests,
   and I expect FPR to exceed the 1\% validation target on at least one test fold.
